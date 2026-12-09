@@ -1,0 +1,34 @@
+# Build outputs
+publish/
+PC/publish/
+PC/DualSenseServer/bin/
+PC/DualSenseServer/obj/
+PC/DualSenseServer/Resources/bin/
+PC/DualSenseServer/Resources/obj/
+PC/DualSenseServer/Resources/ConvertIcon/bin/
+PC/DualSenseServer/Resources/ConvertIcon/obj/
+iOS/build/
+iOS/DualSenseRemote/DerivedData/
+
+# IDE/Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Secrets / local config
+*.local.json
+*.p12
+*.mobileprovision
+*.cer
+
+# NuGet packages
+packages/
+*.nupkg
+
+# ViGEmBus driver (install separately)
+ViGEmBus_*.exe
+
+# Shortcuts
+*.lnk
