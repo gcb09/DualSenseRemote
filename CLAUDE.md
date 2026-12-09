@@ -176,3 +176,39 @@ DualSenseRemote/
 - **CRC32:** Both implementations use polynomial 0xEDB88320, init 0xFFFFFFFF, final XOR 0xFFFFFFFF, reflect in/out
 - **Single-file publish:** `build.ps1` produces ~50MB self-contained exe (includes ViGEmClient native libs)
 - **iOS signing:** `build.sh` uses `CODE_SIGN_IDENTITY="iPhone Developer"` — replace `DEVELOPMENT_TEAM` with your Team ID
+
+## xtool Migration (Windows + WSL)
+
+### Key Learnings
+1. xtool is a cross-platform Xcode replacement that builds SwiftPM packages into iOS apps
+2. Requires WSL 2 + Ubuntu on Windows with USB/IP passthrough for device connection
+3. Uses Swift 6.4 toolchain on Linux
+4. Needs Xcode.xip (~8GB) downloaded once for iOS SDK extraction
+5. Free Apple ID: 7-day provisioning expiry, 3 device limit
+6. Paid Apple Developer Program ($99/yr): 1-year profiles, App Store distribution
+
+### Project Structure Changes
+- Moved from flat structure to SwiftPM standard: `Sources/DualSenseRemote/`
+- Added `Package.swift` manifest
+- Added `xtool.yml` configuration (bundleID, infoPath, iconPath, entitlementsPath, resources)
+- Added `DualSenseRemote.entitlements` for network/multicast permissions
+- Added `AppIcon.appiconset` with `Contents.json` (12 required icon sizes)
+- Info.plist `CFBundleIdentifier` changed to `$(PRODUCT_BUNDLE_IDENTIFIER)` placeholder
+
+### Build Process Changes
+- Old: `./build.sh` (xcodebuild on macOS)
+- New: `xtool dev` in WSL (builds, signs, installs)
+- Windows wrapper: `build-xtool.ps1` calls `wsl -e bash -c "xtool dev"`
+- WSL script: `build-xtool.sh` with `--install`, `--launch`, `--device` flags
+
+### Common Errors & Solutions
+1. **"No devices found"** → USB/IP passthrough not working, run `usbipd attach --wsl --busid X-Y`
+2. **"Failed to create provisioning profile"** → Free Apple ID limits (3 devices, 7 days), delete old or re-run setup
+3. **"App won't launch"** → Trust certificate in Settings → General → VPN & Device Management
+4. **"Swift build fails"** → Ensure Swift 6.4, clean `.build` folder
+5. **"Bonjour not working"** → Verify `NSBonjourServices` in Info.plist, check firewall
+
+### Weekly Maintenance (Free Apple ID)
+- Provisioning expires every 7 days
+- Re-run `xtool dev --install` to refresh
+- Consider automation or upgrade to paid program

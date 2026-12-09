@@ -1,0 +1,8 @@
+version: 1
+bundleID: com.yourcompany.DualSenseRemote
+product: DualSenseRemote
+infoPath: Sources/DualSenseRemote/Info.plist
+iconPath: Sources/DualSenseRemote/Resources/Assets.xcassets/AppIcon.appiconset
+entitlementsPath: DualSenseRemote.entitlements
+resources:
+  - Sources/DualSenseRemote/Resources
